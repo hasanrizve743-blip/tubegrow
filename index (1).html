@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0f">
+<title>TubeGrow — Discover & Promote Creators</title>
+<style>
+:root{--bg:#09090d;--panel:#141419;--panel2:#1b1b22;--line:#2a2a33;--text:#f5f5f7;--muted:#a2a2ad;--red:#ff253a;--red2:#c90022;--green:#39d98a;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#351018 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#0b0b0feF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.7px}.brand-mark{width:34px;height:25px;border-radius:8px;background:var(--red);display:grid;place-items:center;color:white;font-size:15px}.brand span:last-child{color:var(--red)}
+.navlinks{display:flex;gap:8px;align-items:center}.navlinks button,.ghost{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 12px;border-radius:11px}.navlinks button.active,.navlinks button:hover,.ghost:hover{background:var(--panel2);color:white;border-color:var(--line)}
+.primary{background:var(--red);color:white;border:0;padding:11px 16px;border-radius:12px;font-weight:800;box-shadow:0 7px 24px #ff253a2b}.primary:hover{background:#ff4052}.secondary{background:var(--panel2);color:white;border:1px solid var(--line);padding:10px 14px;border-radius:11px;font-weight:700}.danger{color:#ff8792;background:#30141a;border:1px solid #58232c;padding:8px 11px;border-radius:10px}
+.hero{padding:52px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center}.eyebrow{color:#ff7180;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-2.5px;margin:12px 0}.hero h1 em{font-style:normal;color:var(--red)}.hero p{color:var(--muted);max-width:620px;font-size:16px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-card{background:linear-gradient(145deg,#261117,#17171d 65%);border:1px solid #51202a;border-radius:24px;padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.hero-card .play{font-size:38px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 28px}.stat{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:15px}.stat b{display:block;font-size:24px}.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-bottom:18px}.field{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 13px;outline:none}.field:focus{border-color:#ff5263}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(180deg,#19191f,#121217);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#66313a}.card-top{display:flex;gap:12px;align-items:center}.avatar{width:58px;height:58px;flex:0 0 58px;border-radius:17px;object-fit:cover;background:#2a171c;display:grid;place-items:center;color:#ff8792;font-size:21px;font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.card h3{margin:0;font-size:16px;overflow-wrap:anywhere}.handle{color:var(--muted);font-size:12px}.pill{display:inline-flex;background:#30151b;color:#ff8995;border:1px solid #54232c;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800;margin-top:5px}.desc{color:#c1c1ca;font-size:13px;min-height:40px;margin:13px 0}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.card-actions{display:flex;gap:8px;margin-top:14px}.card-actions button{flex:1}.icon-btn{background:var(--panel2);border:1px solid var(--line);color:#ddd;border-radius:10px;padding:9px}.icon-btn.liked{color:#ff6575;border-color:#8c2d3b}.empty{grid-column:1/-1;text-align:center;padding:36px 18px;background:var(--panel);border:1px dashed #444;border-radius:16px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:22px 0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid label{display:block;color:var(--muted);font-size:12px;font-weight:700}.form-grid input,.form-grid select,.form-grid textarea{display:block;margin-top:6px}.form-grid .wide{grid-column:1/-1}.form-grid textarea{min-height:84px;resize:vertical}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.notice{display:none;padding:11px 13px;margin:12px 0;border-radius:11px;background:#16271f;border:1px solid #28543d;color:#a8f0c7}.notice.show{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:10px}.tabs button.active{background:#32151c;color:#fff;border-color:#71303a}.hidden{display:none!important}
+.spotlight{border:1px solid #6a343d;background:linear-gradient(110deg,#29141a,#17171d);border-radius:18px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.spotlight strong{color:#ff7c89}.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dash-item{background:var(--panel2);border:1px solid var(--line);padding:15px;border-radius:13px}.dash-item b{font-size:22px;display:block}.dash-item small{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0 38px;color:var(--muted);font-size:12px}.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:#17171e;border:1px solid var(--line);border-radius:20px;padding:22px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0}.close{background:transparent;border:0;color:white;font-size:24px}.small-note{color:var(--muted);font-size:12px}.tagline{font-size:12px;color:#ff9aa4}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-card{min-height:145px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks button:not(.primary){display:none}}
+@media(max-width:560px){.wrap{padding:0 14px}.nav{height:60px}.brand{font-size:19px}.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.hero h1{letter-spacing:-1.5px}.section-head{align-items:start;flex-direction:column}.spotlight{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><span class="brand-mark">▶</span>Tube<span>Grow</span></div>
+  <nav class="navlinks" aria-label="Main navigation">
+    <button class="active" data-view="discover">Discover</button><button data-view="favorites">Favorites</button><button data-view="dashboard">Dashboard</button>
+    <button class="primary" id="navAdd">+ Add Channel</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">A community for growing creators</div><h1>Get discovered.<br><em>Grow together.</em></h1>
+      <p>Showcase your YouTube channel, find creators in your niche, and help great content reach new audiences.</p>
+      <div class="hero-actions"><button class="primary" id="heroAdd">＋ Promote your channel</button><button class="secondary" id="exploreBtn">Explore creators ↓</button></div>
+    </div>
+    <div class="hero-card"><div><div class="play">▶️</div><h2 style="margin:8px 0 4px">Your next viewer is out there.</h2><div class="tagline">Discover creators. Support good content.</div></div><div class="small-note">No paid subscribers. No forced subscriptions. Just discovery.</div></div>
+  </section>
+  <section class="stats">
+    <div class="stat"><b id="totalCreators">0</b><small>Creators listed</small></div>
+    <div class="stat"><b id="totalLikes">0</b><small>Community likes</small></div>
+    <div class="stat"><b id="totalCategories">0</b><small>Creator categories</small></div>
+  </section>
+  <section id="spotlightSection" class="hidden">
+    <div class="section-head"><div><h2>🏆 Weekly Creator Spotlight</h2><p>A featured channel from the community.</p></div></div>
+    <div id="spotlight" class="spotlight"></div>
+  </section>
+  <section id="discoverView">
+    <div class="section-head"><div><h2>Discover creators</h2><p>Find channels by name, category, or country.</p></div><span class="small-note">Explore and support creators</span></div>
+    <div class="controls">
+      <input class="field" id="search" placeholder="🔎 Search channel or creator..." aria-label="Search creators">
+      <select class="field" id="categoryFilter"><option value="">All categories</option><option>Gaming</option><option>Anime</option><option>Education</option><option>Vlogs</option><option>Music</option><option>Tech</option><option>Comedy</option><option>Shorts</option><option>Other</option></select>
+      <select class="field" id="countryFilter"><option value="">All countries</option><option>Bangladesh</option><option>India</option><option>Pakistan</option><option>United States</option><option>United Kingdom</option><option>Other</option></select>
+    </div>
+    <div id="creatorGrid" class="grid"></div>
+  </section>
+  <section id="favoritesView" class="hidden">
+    <div class="section-head"><div><h2>❤️ Your favorites</h2><p>Channels you saved on this device.</p></div></div><div id="favoriteGrid" class="grid"></div>
+  </section>
+  <section id="dashboardView" class="hidden">
+    <div class="section-head"><div><h2>Your creator dashboard</h2><p>Manage the channels you added on this device.</p></div><button class="primary" id="dashAdd">+ Add channel</button></div>
+    <div class="panel"><div class="dashboard-grid"><div class="dash-item"><b id="myChannels">0</b><small>My channels</small></div><div class="dash-item"><b id="myLikes">0</b><small>Likes received</small></div><div class="dash-item"><b id="myFavorites">0</b><small>Saved favorites</small></div></div></div>
+    <div id="myGrid" class="grid"></div>
+  </section>
+  <div id="notice" class="notice" role="status"></div>
+  <section class="panel">
+    <h3 style="margin:0 0 5px">🌱 Grow with the community</h3>
+    <p class="small-note" style="margin:0">Add your public YouTube channel, choose a category, and tell people what you create. Respect each creator—never spam, harass, or pressure anyone to subscribe.</p>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> TubeGrow · Creator discovery made simple.<br><br><b>Demo version:</b> Your entries are saved only in this browser on this device. This is not a public multi-user database. Never enter passwords or private information. Channel details are user-submitted and not verified by YouTube.</div></footer>
+
+<div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><div class="modal-head"><h2 id="modalTitle">Promote your channel</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+    <p class="small-note">Add public channel details. You can edit or remove your listing later from Dashboard.</p>
+    <form id="creatorForm">
+      <div class="form-grid">
+        <label>Channel name *<input class="field" id="channelName" maxlength="45" required placeholder="Your YouTube channel name"></label>
+        <label>Your creator name<input class="field" id="creatorName" maxlength="35" placeholder="Name or nickname"></label>
+        <label>YouTube channel URL *<input class="field" id="channelUrl" type="url" required placeholder="https://youtube.com/@yourchannel"></label>
+        <label>Category *<select class="field" id="category" required><option value="">Choose category</option><option>Gaming</option><option>Anime</option><option>Education</option><option>Vlogs</option><option>Music</option><option>Tech</option><option>Comedy</option><option>Shorts</option><option>Other</option></select></label>
+        <label>Country<select class="field" id="country"><option>Bangladesh</option><option>India</option><option>Pakistan</option><option>Singapore</option><option>Malaysia</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></label>
+        <label>Subscribers (optional)<input class="field" id="subs" inputmode="numeric" maxlength="20" placeholder="e.g. 120"></label>
+        <label class="wide">Profile image URL (optional)<input class="field" id="avatarUrl" type="url" placeholder="https://..."></label>
+        <label class="wide">About your channel<textarea class="field" id="description" maxlength="180" placeholder="What kind of videos do you make?"></textarea></label>
+      </div>
+      <div class="form-actions"><button class="primary" type="submit" id="saveCreator">Publish channel</button><button class="secondary" type="button" id="cancelModal">Cancel</button></div>
+      <p class="small-note">Only share public creator information. Do not include phone numbers, addresses, passwords, or private details.</p>
+    </form>
+  </div>
+</div>
+<script>
+(() => {
+  const KEY='tubegrow_creators_v1', FAV='tubegrow_favorites_v1', OWNER='tubegrow_owner_v1';
+  const $=id=>document.getElementById(id);
+  let creators=read(KEY,[]), favorites=read(FAV,[]), owner=read(OWNER,makeId()), editingId=null, currentView='discover';
+  function read(k,fallback){try{const x=JSON.parse(localStorage.getItem(k));return x??fallback}catch{return fallback}}
+  function write(){localStorage.setItem(KEY,JSON.stringify(creators));localStorage.setItem(FAV,JSON.stringify(favorites));localStorage.setItem(OWNER,JSON.stringify(owner))}
+  function makeId(){return 'tg-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+  function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function validYoutube(url){try{const u=new URL(url);return ['youtube.com','www.youtube.com','m.youtube.com','youtu.be','www.youtu.be'].includes(u.hostname.toLowerCase())&&u.protocol==='https:'}catch{return false}}
+  function initials(s){return (s||'TG').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'TG'}
+  function notice(msg){$('notice').textContent=msg;$('notice').classList.add('show');setTimeout(()=>$('notice').classList.remove('show'),4000)}
+  function avatar(c){return c.avatar?`<div class="avatar"><img src="${esc(c.avatar)}" alt="" onerror="this.parentElement.textContent='${esc(initials(c.name))}'"></div>`:`<div class="avatar">${esc(initials(c.name))}</div>`}
+  function card(c,mode='discover'){
+    const liked=favorites.includes(c.id), mine=c.owner===owner;
+    return `<article class="card"><div class="card-top">${avatar(c)}<div style="min-width:0"><h3>${esc(c.name)}</h3><div class="handle">${esc(c.creator||'Creator')} · ${esc(c.country)}</div><span class="pill">${esc(c.category)}</span></div></div>
+      <p class="desc">${esc(c.description||'Sharing videos and connecting with the creator community.')}</p>
+      <div class="meta"><span>👥 ${esc(c.subs||'Not listed')} subscribers</span><span>❤️ ${Number(c.likes||0)} likes</span></div>
+      <div class="card-actions"><button class="primary" onclick="window.tgOpen('${c.id}')">Visit channel ↗</button><button class="icon-btn ${liked?'liked':''}" aria-label="Save favorite" onclick="window.tgFavorite('${c.id}')">${liked?'♥':'♡'}</button></div>
+      ${mode==='mine'&&mine?`<div class="card-actions"><button class="secondary" onclick="window.tgEdit('${c.id}')">Edit</button><button class="danger" onclick="window.tgDelete('${c.id}')">Delete</button></div>`:''}
+    </article>`;
+  }
+  function render(){
+    const q=$('search').value.trim().toLowerCase(), cat=$('categoryFilter').value, country=$('countryFilter').value;
+    const filtered=creators.filter(c=>(!q||(c.name+' '+c.creator+' '+c.description).toLowerCase().includes(q))&&(!cat||c.category===cat)&&(!country||c.country===country));
+    $('creatorGrid').innerHTML=filtered.length?filtered.map(c=>card(c)).join(''):`<div class="empty">${creators.length?'No creators match your search. Try another filter.':'No channels added yet. Be the first to promote your channel!'}</div>`;
+    const favs=creators.filter(c=>favorites.includes(c.id));
+    $('favoriteGrid').innerHTML=favs.length?favs.map(c=>card(c)).join(''):'<div class="empty">No favorites yet. Tap ♡ on a creator card to save one.</div>';
+    const mine=creators.filter(c=>c.owner===owner);
+    $('myGrid').innerHTML=mine.length?mine.map(c=>card(c,'mine')).join(''):'<div class="empty">You have not added a channel on this device yet.</div>';
+    $('totalCreators').textContent=creators.length;$('totalLikes').textContent=creators.reduce((n,c)=>n+(Number(c.likes)||0),0);$('totalCategories').textContent=new Set(creators.map(c=>c.category)).size;
+    $('myChannels').textContent=mine.length;$('myLikes').textContent=mine.reduce((n,c)=>n+(Number(c.likes)||0),0);$('myFavorites').textContent=favorites.length;
+    const spot=[...creators].sort((a,b)=>(b.likes||0)-(a.likes||0))[0];
+    $('spotlightSection').classList.toggle('hidden',!spot);
+    if(spot)$('spotlight').innerHTML=`<div><strong>FEATURED CREATOR</strong><h3 style="margin:5px 0">${esc(spot.name)}</h3><div class="small-note">${esc(spot.category)} · ${esc(spot.country)} · ${spot.likes||0} likes</div></div><button class="primary" onclick="window.tgOpen('${spot.id}')">View channel ↗</button>`;
+  }
+  function switchView(view){
+    currentView=view;
+    ['discover','favorites','dashboard'].forEach(v=>$(v+'View').classList.toggle('hidden',v!==view));
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+    if(view==='discover')$('spotlightSection').classList.toggle('hidden',creators.length===0);
+    render();window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function openModal(id=null){
+    editingId=id;const c=id?creators.find(x=>x.id===id):null;
+    $('modalTitle').textContent=c?'Edit your channel':'Promote your channel';$('saveCreator').textContent=c?'Save changes':'Publish channel';
+    $('channelName').value=c?.name||'';$('creatorName').value=c?.creator||'';$('channelUrl').value=c?.url||'';$('category').value=c?.category||'';$('country').value=c?.country||'Bangladesh';$('subs').value=c?.subs||'';$('avatarUrl').value=c?.avatar||'';$('description').value=c?.description||'';
+    $('addModal').classList.add('show');setTimeout(()=>$('channelName').focus(),100);
+  }
+  function closeModal(){$('addModal').classList.remove('show');editingId=null}
+  $('creatorForm').addEventListener('submit',e=>{
+    e.preventDefault();const name=$('channelName').value.trim(),url=$('channelUrl').value.trim(),category=$('category').value;
+    if(!validYoutube(url)){notice('Please enter a valid HTTPS YouTube channel URL.');return}
+    const data={name,creator:$('creatorName').value.trim(),url,category,country:$('country').value,subs:$('subs').value.trim().slice(0,20),avatar:$('avatarUrl').value.trim(),description:$('description').value.trim(),updated:Date.now()};
+    if(data.avatar){try{const u=new URL(data.avatar);if(!['https:'].includes(u.protocol))throw 0}catch{notice('Profile image must be a valid HTTPS image URL.');return}}
+    if(editingId){const old=creators.find(c=>c.id===editingId);if(!old||old.owner!==owner){notice('You can only edit channels you added on this device.');return}Object.assign(old,data);notice('Your channel listing was updated.')}
+    else{creators.unshift({...data,id:makeId(),owner,likes:0,created:Date.now()});notice('Your channel was added on this device!')}
+    write();closeModal();render();switchView('dashboard');
+  });
+  window.tgOpen=id=>{const c=creators.find(x=>x.id===id);if(c)window.open(c.url,'_blank','noopener,noreferrer')};
+  window.tgFavorite=id=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];write();render()};
+  window.tgEdit=id=>{const c=creators.find(x=>x.id===id);if(c?.owner===owner)openModal(id)};
+  window.tgDelete=id=>{const c=creators.find(x=>x.id===id);if(c?.owner!==owner)return;if(confirm('Delete this channel listing from this device?')){creators=creators.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);write();render();notice('Channel listing deleted.')}};
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+  ['navAdd','heroAdd','dashAdd'].forEach(id=>$(id).addEventListener('click',()=>openModal()));
+  $('closeModal').onclick=closeModal;$('cancelModal').onclick=closeModal;$('addModal').addEventListener('click',e=>{if(e.target===$('addModal'))closeModal()});
+  $('exploreBtn').onclick=()=>{switchView('discover');$('search').focus()};
+  ['search','categoryFilter','countryFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+  $('year').textContent=new Date().getFullYear();
+  render();
+})();
+</script>
+</body>
+</html>
